@@ -10,12 +10,15 @@
 
 int main(void)
 {
-    printf("=== Mini Rocket ECU Simulator Started ===\n");
+    printf("=== Mini Rocket ECU + OBC Simulator Started ===\n");
     printf("Running with FreeRTOS POSIX port\n\n");
 
-    /* Create tasks */
+    /* Create ECU tasks */
     xTaskCreate(vSensorAcquisitionTask, "SensorTask", 1024, NULL, 3, NULL);
-    xTaskCreate(vEngineControlTask,     "ControlTask", 1024, NULL, 4, NULL);
+    xTaskCreate(vEngineControlTask, "ControlTask", 1024, NULL, 4, NULL);
+
+    /* Create OBC Simulator task */
+    xTaskCreate(vOBCSimulatorTask, "OBCSimTask", 1024, NULL, 2, NULL);
 
     /* Start the scheduler */
     vTaskStartScheduler();

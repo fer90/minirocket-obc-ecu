@@ -23,4 +23,7 @@ void Engine_RequestShutdown(void);
 void Engine_HandleCommand(uint8_t command);
 EngineState_t Engine_GetState(void);
 
+/* New: Helper to print current state (for better visibility) */
+const char* Engine_GetStateName(EngineState_t state);
+
 #endif

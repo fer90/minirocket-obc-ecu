@@ -29,13 +29,31 @@ void vSensorAcquisitionTask(void *pvParameters)
 
     for (;;)
     {
-        /* Simulate realistic temperature changes for a rocket engine */
-        simulated_temperature += ((float)rand() / RAND_MAX) * 8.0f - 3.0f;  // small random walk
+        /* Simulate realistic rocket engine temperature behavior */
+        EngineState_t currentState = Engine_GetState();
 
-        /* Simulate occasional faults (rare) */
-        if ((rand() % 500) == 0) {
-            simulated_fault = 1;  // open circuit or over-temp
-        } else if (simulated_fault && (rand() % 10) == 0) {
+        if (currentState == ENGINE_STATE_FIRING) {
+            /* Fast and aggressive temperature rise when the engine is firing */
+            simulated_temperature += 15.0f + ((float)rand() / RAND_MAX) * 10.0f;
+        } 
+        else if (currentState == ENGINE_STATE_SHUTDOWN) {
+            /* Cool down after shutdown */
+            simulated_temperature -= 3.0f + ((float)rand() / RAND_MAX) * 4.0f;
+            if (simulated_temperature < 20.0f) simulated_temperature = 20.0f;
+        } 
+        else {
+            /* Slow natural variation when idle or armed */
+            simulated_temperature += ((float)rand() / RAND_MAX) * 3.0f - 1.5f;
+        }
+
+        /* Prevent unrealistic values */
+        if (simulated_temperature < 10.0f)  simulated_temperature = 10.0f;
+        if (simulated_temperature > 280.0f) simulated_temperature = 280.0f;
+
+        /* Very low probability of random fault (only when firing) */
+        if (currentState == ENGINE_STATE_FIRING && (rand() % 80) == 0) {
+            simulated_fault = 1;
+        } else if (simulated_fault && (rand() % 5) == 0) {
             simulated_fault = 0;
         }
 

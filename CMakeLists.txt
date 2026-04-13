@@ -43,6 +43,7 @@ target_sources(minirocket_ecu_sim PRIVATE
     ECU/src/ecu_tasks.c
     ECU/src/engine_control.c
     ECU/src/can_handler.c
+    ECU/src/obc_simulator.c
 )
 
 target_include_directories(minirocket_ecu_sim PRIVATE

@@ -11,5 +11,6 @@
 
 void vSensorAcquisitionTask(void *pvParameters);
 void vEngineControlTask(void *pvParameters);
+void vOBCSimulatorTask(void *pvParameters);
 
 #endif

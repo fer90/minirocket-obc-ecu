@@ -106,3 +106,15 @@ EngineState_t Engine_GetState(void)
 {
     return currentState;
 }
+
+const char* Engine_GetStateName(EngineState_t state)
+{
+    switch (state)
+    {
+        case ENGINE_STATE_IDLE:     return "IDLE";
+        case ENGINE_STATE_ARMED:    return "ARMED";
+        case ENGINE_STATE_FIRING:   return "FIRING";
+        case ENGINE_STATE_SHUTDOWN: return "SHUTDOWN";
+        default:                    return "UNKNOWN";
+    }
+}
