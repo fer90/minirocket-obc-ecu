@@ -17,8 +17,8 @@ int main(void)
     xTaskCreate(vSensorAcquisitionTask, "SensorTask", 1024, NULL, 3, NULL);
     xTaskCreate(vEngineControlTask, "ControlTask", 1024, NULL, 4, NULL);
 
-    /* Create OBC Simulator task */
-    xTaskCreate(vOBCSimulatorTask, "OBCSimTask", 1024, NULL, 2, NULL);
+    /* Create Intelligent OBC task */
+    xTaskCreate(vIntelligentOBCTask, "IntelligentOBC", 1024, NULL, 2, NULL);
 
     /* Start the scheduler */
     vTaskStartScheduler();

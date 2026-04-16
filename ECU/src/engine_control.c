@@ -10,7 +10,6 @@
 static EngineState_t currentState = ENGINE_STATE_IDLE;
 static float currentTemperature = 25.0f;
 static uint8_t currentFault = 0;
-static uint16_t currentPressure = 0;
 
 /* ====================== PUBLIC FUNCTIONS ====================== */
 
