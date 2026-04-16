@@ -6,6 +6,7 @@
 #include "can_handler.h"
 #include "can_protocol.h"
 #include "engine_control.h"
+#include "platform.h"
 #include <stdio.h>
 
 void CAN_SendTelemetry(float temperature, uint8_t fault)
@@ -19,11 +20,11 @@ void CAN_SendTelemetry(float temperature, uint8_t fault)
 
     const char* stateName = Engine_GetStateName(Engine_GetState());
 
-    /* Intelligent OBC processing (no print here) */
+    /* Intelligent OBC processing */
     OBC_ProcessTelemetry(temperature, fault, telemetry.status);
 
-    /* Clean single line output */
-    printf("[CAN TX] ECU → OBC | Temp: %6.1f°C | Fault: %d | Status: %-8s (%d)\n",
+    /* Clean output using platform abstraction */
+    PLATFORM_PRINTF("[CAN TX] ECU → OBC | Temp: %6.1f°C | Fault: %d | Status: %-8s (%d)\n",
            telemetry.temperature_C, 
            telemetry.fault_code, 
            stateName, 

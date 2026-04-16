@@ -7,24 +7,22 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "ecu_tasks.h"
+#include "platform.h"
 
 int main(void)
 {
-    printf("=== Mini Rocket ECU + OBC Simulator Started ===\n");
-    printf("Running with FreeRTOS POSIX port\n\n");
+    PLATFORM_PRINTF("=== Mini Rocket ECU + Intelligent OBC Simulator Started ===\n");
+    PLATFORM_PRINTF("Running with FreeRTOS POSIX port\n\n");
 
-    /* Create ECU tasks */
-    xTaskCreate(vSensorAcquisitionTask, "SensorTask", 1024, NULL, 3, NULL);
-    xTaskCreate(vEngineControlTask, "ControlTask", 1024, NULL, 4, NULL);
+    /* Create tasks */
+    xTaskCreate(vSensorAcquisitionTask, "SensorTask",  2048, NULL, 3, NULL);
+    xTaskCreate(vEngineControlTask,     "ControlTask", 2048, NULL, 4, NULL);
+    xTaskCreate(vIntelligentOBCTask,    "IntelligentOBC", 2048, NULL, 2, NULL);
 
-    /* Create Intelligent OBC task */
-    xTaskCreate(vIntelligentOBCTask, "IntelligentOBC", 1024, NULL, 2, NULL);
-
-    /* Start the scheduler */
     vTaskStartScheduler();
 
     /* Should never reach here */
-    printf("Error: Scheduler failed to start!\n");
+    PLATFORM_PRINTF("Error: Scheduler failed to start!\n");
     return -1;
 }
 
